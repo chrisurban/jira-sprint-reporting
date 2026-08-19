@@ -54,7 +54,7 @@ to query for just one number.
 Add one of these scripts to your Google sheet,
 then add your values above
 and call this function below from the Sheet
-making sure to pass the actual JQL, and the sprint it is limited to (if using sprints.gs)
+making sure to pass the actual JQL
 
 A good way to set up your sheet, is to have Sprint names, IDs and/or versions 
 in left-most columns, then reference those with your specific queries
@@ -65,12 +65,12 @@ Examples:
 
 If you use _general-query.gs_
 ```
-=issueCount("project=PROJECT AND type=Story AND sprint = ",$B1)
+=issueCount(CONCATENATE("project=PROJECT AND type=Story AND sprint = ",$B1))
 ```
 where column B has your Sprint IDs will return the number of tickets that are type Story
 
 ```
-=issueCount("project=PROJECT AND type = Story and status changed to reopened from QA AND sprint = ",$B1)
+=issueCount(CONCATENATE("project=PROJECT AND type = Story and status changed to reopened from QA AND sprint = ",$B1))
 ```
 will return the number of tickets that are only stories, that were reopened from the 'QA' state in your workflow, 
 for that sprint only.
